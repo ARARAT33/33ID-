@@ -35,8 +35,9 @@ Its purpose is to make independently developed AWE projects work as one coherent
 | `INTEROPERABILITY/` | Cross-project contracts and integration |
 | `SECURITY/` | Security, privacy and threat models |
 | `GOVERNANCE/` | Proposals, decisions, quality gates and conformance scoring |
-| `PROJECTS/` | Project registry and integration roadmap |
+| `PROJECTS/` | Project registry, initial audit and integration roadmap |
 | `MIGRATION/` | Adoption and non-destructive migration guidance |
+| `SCHEMAS/` | Machine-readable integration and audit schemas |
 | `TEMPLATES/` | Reusable project and specification templates |
 | `DECISIONS/` | Architecture Decision Records (ADRs) |
 
@@ -48,8 +49,9 @@ Its purpose is to make independently developed AWE projects work as one coherent
 4. Review [Core website integration](STANDARDS/CORE-INTEGRATION.md).
 5. Review the [security threat model](SECURITY/CORE-THREAT-MODEL.md).
 6. Check the [project integration registry](PROJECTS/INTEGRATION-REGISTRY.md).
-7. Follow the [unified integration playbook](MIGRATION/UNIFIED-INTEGRATION-PLAYBOOK.md).
-8. Apply the [conformance and scoring system](GOVERNANCE/CONFORMANCE-AND-SCORING.md).
+7. Read the [initial README audit](PROJECTS/INITIAL-README-AUDIT.md).
+8. Follow the [unified integration playbook](MIGRATION/UNIFIED-INTEGRATION-PLAYBOOK.md).
+9. Apply the [conformance and scoring system](GOVERNANCE/CONFORMANCE-AND-SCORING.md).
 
 ## Current status and authority
 
