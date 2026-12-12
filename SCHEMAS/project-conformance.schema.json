@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://33id.awe/schemas/project-conformance.schema.json",
+  "title": "33ID Project Conformance Record",
+  "description": "Evidence-bound project audit result. A score without a commit and date is invalid.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "repository", "commit", "auditedAt", "status", "maturityLevel", "score", "grade", "evidence"],
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "repository": { "type": "string", "format": "uri" },
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "auditedAt": { "type": "string", "format": "date-time" },
+    "auditor": { "type": "string" },
+    "status": { "type": "string", "enum": ["not-assessed", "not-implemented", "planned", "partial", "implemented", "verified", "exception"] },
+    "maturityLevel": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "grade": { "type": "string", "enum": ["A+", "A", "B", "C", "D", "F", "Not graded"] },
+    "evidence": { "type": "array", "items": { "type": "string", "format": "uri" } },
+    "exceptions": { "type": "array", "items": { "type": "string" } },
+    "nextActions": { "type": "array", "items": { "type": "string" } }
+  }
+}
