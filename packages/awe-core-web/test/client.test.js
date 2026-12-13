@@ -115,8 +115,8 @@ test("clears permissions on disconnect", async () => {
   assert.equal(transport.calls.at(-1)[0], "close");
 });
 
-test("rejects invalid origins and unsupported capabilities", () => {
+test("rejects invalid origins and unsupported capabilities", async () => {
   assert.throws(() => createAWECoreClient({ transport: makeTransport(), origin: "null" }), /origin/);
   const client = createAWECoreClient({ transport: makeTransport(), origin: "https://awe.example" });
-  assert.rejects(client.requestCapability("device.root-access", "Give this site full access to the device."));
+  await assert.rejects(client.requestCapability("device.root-access", "Give this site full access to the device."), /Unsupported AWE Core capability/);
 });
