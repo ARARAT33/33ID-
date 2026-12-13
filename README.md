@@ -53,6 +53,10 @@ Its purpose is to make independently developed AWE projects work as one coherent
 8. Follow the [unified integration playbook](MIGRATION/UNIFIED-INTEGRATION-PLAYBOOK.md).
 9. Apply the [conformance and scoring system](GOVERNANCE/CONFORMANCE-AND-SCORING.md).
 
+## Local identity pilot
+
+The experimental [33ID Identity Core](packages/identity-core/README.md) creates local Ed25519 identities with non-extractable private keys and signs short-lived, HTTPS-audience-bound challenges. It is not a hosted account, recovery or federation service. See [identity implementation boundaries](IDENTITY/LOCAL-IDENTITY-IMPLEMENTATION.md).
+
 ## Executable Core pilot
 
 The experimental [AWE Core Web SDK](packages/awe-core-web/README.md) is the first executable client-side reference implementation. It includes challenge-bound handshake handling, capability-specific permission requests, a Browser Mode example and Node.js unit tests. It is **not** the installed native Core runtime or a production transport. See the [implementation status and release gates](GOVERNANCE/CORE-WEB-SDK-STATUS.md).
