@@ -99,6 +99,7 @@ export async function verifyIdentityProof(proof, {
   now = Date.now()
 } = {}) {
   assertCrypto(cryptoApi);
+  if (typeof expectedAudience !== "string" || expectedAudience.length === 0) return false;
   if (!proof || proof.version !== 1 || proof.algorithm !== ALGORITHM ||
       typeof proof.identityId !== "string" ||
       typeof proof.challenge !== "string" || proof.challenge.length < 16 ||
