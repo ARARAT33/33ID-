@@ -92,7 +92,11 @@ AWENET is an optional connector. AWE websites must continue to work without AWEN
 
 Core and website integrations must negotiate protocol versions and capabilities. Unknown capabilities are ignored. Breaking changes require a major protocol version and a documented migration window. Updates must be signed, verified, rollback-aware and delivered through a documented release channel.
 
-## 9. Minimum acceptance criteria
+## 9. Reference implementation status
+
+The repository contains an experimental browser-side SDK at packages/awe-core-web/. It demonstrates transport injection, challenge-bound handshake validation, protocol-major negotiation, capability allowlisting, explicit consent requests, grant/session expiry and disconnect cleanup. It does not implement the native Core runtime, browser extension, Native Messaging host, trusted transport, identity provider, AWENET connector, installer or updater. Do not label the overall AWE Core system implemented or production-ready until those components and end-to-end security tests exist. See GOVERNANCE/CORE-WEB-SDK-STATUS.md.
+
+## 10. Minimum acceptance criteria
 
 - Browser Mode is usable without Core.
 - Core handshake is origin-bound and challenge-based.
