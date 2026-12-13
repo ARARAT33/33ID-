@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://33id.awe/schemas/core-capability-request.schema.json",
+  "title": "AWE Core Capability Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sessionId", "origin", "capability", "purpose", "limits"],
+  "properties": {
+    "sessionId": { "type": "string", "minLength": 16, "maxLength": 256 },
+    "origin": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "capability": { "type": "string", "enum": ["identity.read", "identity.sign", "storage.user-selected", "storage.app-sandbox", "compute.sandbox", "network.awenet.connect", "network.awenet.share-bandwidth", "resources.share-cpu", "resources.share-storage", "device.notifications"] },
+    "purpose": { "type": "string", "minLength": 8, "maxLength": 500 },
+    "limits": { "type": "object", "maxProperties": 32 }
+  }
+}

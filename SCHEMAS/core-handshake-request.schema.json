@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://33id.awe/schemas/core-handshake-request.schema.json",
+  "title": "AWE Core Handshake Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "origin", "challenge"],
+  "properties": {
+    "protocolVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "origin": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "challenge": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

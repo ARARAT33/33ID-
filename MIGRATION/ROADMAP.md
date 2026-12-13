@@ -22,6 +22,8 @@ This roadmap is staged to avoid destabilizing existing projects. It is a proposa
 
 ## Phase 3 — Pilot integrations
 
+**Progress note (2026-12-13):** An experimental browser-side AWE Core SDK, protocol schemas, Browser Mode example, unit tests and CI workflow have been added in 33ID. This is an SDK foundation only; the phase exit condition is not yet met because there is no trusted native transport or end-to-end integration with a production AWE site.
+
 - Select a small number of low-risk cross-project integrations.
 - Build adapters instead of rewriting project internals.
 - Add contract tests and compatibility checks.
