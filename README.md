@@ -53,6 +53,10 @@ Its purpose is to make independently developed AWE projects work as one coherent
 8. Follow the [unified integration playbook](MIGRATION/UNIFIED-INTEGRATION-PLAYBOOK.md).
 9. Apply the [conformance and scoring system](GOVERNANCE/CONFORMANCE-AND-SCORING.md).
 
+## Executable Core pilot
+
+The experimental [AWE Core Web SDK](packages/awe-core-web/README.md) is the first executable client-side reference implementation. It includes challenge-bound handshake handling, capability-specific permission requests, a Browser Mode example and Node.js unit tests. It is **not** the installed native Core runtime or a production transport. See the [implementation status and release gates](GOVERNANCE/CORE-WEB-SDK-STATUS.md).
+
 ## Current status and authority
 
 The repository defines proposed common baselines. A specification becomes **Accepted** only after review and an explicit decision recorded in `DECISIONS/`. A specification does not prove that another project implements it.
