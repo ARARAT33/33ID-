@@ -16,6 +16,10 @@ The ecosystem may need identifiers for:
 
 Each type must have a documented namespace and lifecycle.
 
+## Experimental local reference implementation
+
+The package at `packages/identity-core/` implements the initial local identifier format `33id:ed25519:<base64url-sha256-public-key>` and audience-bound Ed25519 challenge proofs. The private CryptoKey is non-extractable and is intended for IndexedDB structured-clone storage. This is a local identity primitive, not a complete account, federation, recovery or authorization service. See `LOCAL-IDENTITY-IMPLEMENTATION.md`.
+
 ## Identifier properties
 
 An ecosystem identifier should be:
