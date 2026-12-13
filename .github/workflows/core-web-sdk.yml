@@ -1,0 +1,21 @@
+name: AWE Core Web SDK
+on:
+  push:
+    paths:
+      - "packages/awe-core-web/**"
+      - ".github/workflows/core-web-sdk.yml"
+  pull_request:
+    paths:
+      - "packages/awe-core-web/**"
+      - ".github/workflows/core-web-sdk.yml"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+        working-directory: packages/awe-core-web

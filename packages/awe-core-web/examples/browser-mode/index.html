@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>AWE Core integration example</title>
+  <style>
+    body{font:16px system-ui,sans-serif;max-width:48rem;margin:3rem auto;padding:0 1rem;background:#f5f3ed;color:#20221f}
+    main{background:white;border:1px solid #deded7;border-radius:1rem;padding:1.5rem}
+    button{padding:.7rem 1rem;border-radius:.6rem;border:1px solid #777;background:#fff;cursor:pointer}
+    #status{padding:.8rem;background:#f1f0ea;border-radius:.5rem}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AWE website</h1>
+    <p>This page works without AWE Core. Advanced local capabilities are optional.</p>
+    <p id="status" role="status">Browser Mode — AWE Core is not connected.</p>
+    <button id="connect" type="button">Check trusted Core adapter</button>
+    <p id="detail">No device access is available in Browser Mode.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
