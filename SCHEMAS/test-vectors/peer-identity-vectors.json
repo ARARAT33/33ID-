@@ -1,0 +1,249 @@
+{
+  "description": "33ID peer/device identity announcement v1 conformance vectors. validAwenetPeer/validAweosDevice carry real Ed25519 signatures from one throwaway key (private key discarded, never committed) over the canonical payload in IDENTITY/PEER-IDENTITY-CONTRACT.md, showing the same identityId derivation across projects. Evaluate expiry at nowEpoch. Each invalid case must be rejected (fail-closed). Announcements are local-unapproved by construction and never prove approval or account authentication.",
+  "contractVersion": 1,
+  "nowEpoch": 1798761660,
+  "validAwenetPeer": {
+    "version": 1,
+    "kind": "33id-peer-identity-announcement",
+    "algorithm": "Ed25519",
+    "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+    "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+    "project": "AWENET",
+    "subjectKind": "awenet-peer",
+    "status": "local-unapproved",
+    "capabilities": [
+      "awenet.peer",
+      "awenet.storage"
+    ],
+    "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+    "issuedAt": "2027-01-01T00:00:00Z",
+    "expiresAt": "2027-01-01T01:00:00Z",
+    "issuedAtEpoch": 1798761600,
+    "expiresAtEpoch": 1798765200,
+    "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+    "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+  },
+  "validAweosDevice": {
+    "version": 1,
+    "kind": "33id-peer-identity-announcement",
+    "algorithm": "Ed25519",
+    "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+    "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+    "project": "AWEOS",
+    "subjectKind": "aweos-device",
+    "status": "local-unapproved",
+    "capabilities": [
+      "aweos.device"
+    ],
+    "nonce": "40O0oix0HJLVIZNYI7B8v4PJNNFPFbeKlRRv_lzxZxw",
+    "issuedAt": "2027-01-01T00:00:00Z",
+    "expiresAt": "2027-01-01T01:00:00Z",
+    "issuedAtEpoch": 1798761600,
+    "expiresAtEpoch": 1798765200,
+    "signature": "ySZxvhfhNpTfmhREejRgFQxO6EiCSa7hJhjei1KVCcvSp0JEyo9ITG3DnRsWOlM3KBJiL9GpjLyUbAHZM3NzCQ",
+    "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+  },
+  "invalidAnnouncements": [
+    {
+      "name": "forged approved status",
+      "expectError": "status",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "status": "approved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.storage"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    },
+    {
+      "name": "project/subjectKind mismatch",
+      "expectError": "subjectKind",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWENET",
+        "subjectKind": "aweos-device",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.storage"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    },
+    {
+      "name": "unknown remote approver field",
+      "expectError": "unknown field",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.storage"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account.",
+        "remoteApprover": "https://example.invalid"
+      }
+    },
+    {
+      "name": "tampered capabilities break signature",
+      "expectError": "signature verification failed",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.admin"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    },
+    {
+      "name": "identityId not derived from publicKey",
+      "expectError": "not the SHA-256 derivation",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "RDR1glJan2EyELNW8Og-FafYb6xGUgIhNWDVxp7LeAo",
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.storage"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    },
+    {
+      "name": "TTL over 7 days",
+      "expectError": "exceeds maximum",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.storage"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-09T00:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1799452800,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    },
+    {
+      "name": "duplicate capabilities",
+      "expectError": "capabilities must be unique",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.peer"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    },
+    {
+      "name": "out-of-scope project",
+      "expectError": "project must be one of",
+      "record": {
+        "version": 1,
+        "kind": "33id-peer-identity-announcement",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+        "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+        "project": "AWEWEBOS",
+        "subjectKind": "awenet-peer",
+        "status": "local-unapproved",
+        "capabilities": [
+          "awenet.peer",
+          "awenet.storage"
+        ],
+        "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+        "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+      }
+    }
+  ]
+}
