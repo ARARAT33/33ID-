@@ -1,0 +1,161 @@
+{
+  "dependencyMap": [
+    {
+      "from": "awenet",
+      "kind": "standards-only",
+      "note": "Adopts identity interfaces/manifest; must build and run without 33ID availability.",
+      "runtime": false,
+      "to": "33id"
+    },
+    {
+      "from": "aweos",
+      "kind": "standards-only",
+      "note": "Ships 33id.json in rootfs; authentication not yet implemented.",
+      "runtime": false,
+      "to": "33id"
+    },
+    {
+      "from": "aweos",
+      "kind": "planned-client",
+      "note": "No AWENET client code exists in AWEOS yet.",
+      "runtime": false,
+      "to": "awenet"
+    },
+    {
+      "from": "cellkernel",
+      "kind": "standards-only",
+      "note": "Manifest/governance only; no runtime dependency.",
+      "runtime": false,
+      "to": "33id"
+    },
+    {
+      "from": "cellkernel",
+      "kind": "none",
+      "note": "Distinct projects; source trees must never be merged or confused.",
+      "runtime": false,
+      "to": "aweos"
+    }
+  ],
+  "generatedAt": "2026-12-16T16:05:00+04:00",
+  "owner": "ARARAT33",
+  "projects": [
+    {
+      "auditedCommit": "e4e7df5a018cb57db48b9dcfc29fcb3f3c64a4ac",
+      "defaultBranch": "main",
+      "evidence": [
+        "https://github.com/ARARAT33/33ID-/commit/e4e7df5a018cb57db48b9dcfc29fcb3f3c64a4ac"
+      ],
+      "grade": "Not graded",
+      "id": "33id",
+      "implementedCapabilities": [
+        "identity-core and awe-core-web packages with passing local tests (15/15, 2026-12-16)",
+        "project-manifest schema and ecosystem registry checker with tests",
+        "charter, standards, interoperability contracts"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "published versioned SDK releases",
+        "cross-project conformance test suite executed in each project CI",
+        "device approval reference implementation consumed by AWEOS/AWENET"
+      ],
+      "name": "33ID-",
+      "repository": "https://github.com/ARARAT33/33ID-",
+      "role": "Central standards, identity interfaces, project registry and governance",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/four-project-integration-20261216"
+    },
+    {
+      "alerts": [
+        "Remote main d55081f deleted 241 files / 81752 lines; main currently contains only docs/AWEP2P-DAILY-STATUS.md. Full-tree restoration exists locally (04158ff) and must reach main only via reviewed PR with explicit approval."
+      ],
+      "auditedCommit": "d55081fc7390bea2ff4ca1052f66adeed7183831",
+      "defaultBranch": "main",
+      "evidence": [
+        "https://github.com/ARARAT33/AWENET/commit/d55081fc7390bea2ff4ca1052f66adeed7183831"
+      ],
+      "grade": "Not graded",
+      "id": "awenet",
+      "implementedCapabilities": [
+        "Rust workspace with storage/peer code in parent commit a4b879d tree (restored locally, not on remote main)",
+        "PendingShards correlation and bounded PendingAcks/PendingShards with tests (local commit 57db13b, uncompiled, CI verification pending); root 33id.json manifest distinguishing implemented/simulated/planned/missing"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "remote main restoration merged",
+        "CI compile/test evidence for restoration and storage fixes",
+        "33ID identity interface implementation",
+        "remote-only multi-node recovery proof"
+      ],
+      "name": "AWENET",
+      "repository": "https://github.com/ARARAT33/AWENET",
+      "role": "Decentralized networking and resource-sharing infrastructure",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/storage-pending-bounds-20261216"
+    },
+    {
+      "auditedCommit": "d187caab05a82a977fa99d38111f0358f7b83d30",
+      "defaultBranch": "master",
+      "evidence": [
+        "https://github.com/ARARAT33/AWEOS/commit/d187caab05a82a977fa99d38111f0358f7b83d30"
+      ],
+      "grade": "Not graded",
+      "id": "aweos",
+      "implementedCapabilities": [
+        "vendored Linux tree built out-of-tree, Limine boot configuration, Rust AWEUI/AYUI workspace, rootfs/initramfs/ISO scripts, QEMU boot-test harness",
+        "fail-closed diagnostics script and root 33id.json manifest (local commit b68cce1, shell test suite passing)"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "33ID authentication/device approval (not implemented; manifest presence is not authentication)",
+        "AWENET client connectivity (not implemented)",
+        "current boot/install evidence from CI image + QEMU run"
+      ],
+      "name": "AWEOS",
+      "repository": "https://github.com/ARARAT33/AWEOS",
+      "role": "Linux-based operating system and user environment (distinct from Cellkernel)",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/33id-integration-diagnostics-20261216"
+    },
+    {
+      "auditedCommit": "af01da6da64ee99fec53494850ac67546f592703",
+      "defaultBranch": "main",
+      "evidence": [
+        "https://github.com/ARARAT33/AWE_OS_Cellkernel/commit/af01da6da64ee99fec53494850ac67546f592703"
+      ],
+      "grade": "Not graded",
+      "id": "cellkernel",
+      "implementedCapabilities": [
+        "Rust kernel workspace: boot protocol/loader, frame allocators, IDT, CR3 contract, bounded ELF64 PT_LOAD planning",
+        "W^X and no-GLOBAL/HUGE enforcement in valid_user_mapping with regression tests (local commit d81edab, CI verification pending)"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "UEFI-to-kernel control transfer with OVMF evidence",
+        "live Ring 3 / CR3 isolation proof",
+        "33ID identity implementation (local identityd is not 33ID evidence)"
+      ],
+      "name": "AWE_OS_Cellkernel",
+      "repository": "https://github.com/ARARAT33/AWE_OS_Cellkernel",
+      "role": "Independent kernel development (distinct from Linux-based AWEOS)",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/kernel-hardening-33id-20261216"
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "scope": "Exclusive autonomous engineering mission: only these four repositories are modified. 33ID is the standards/identity/governance center and is never a runtime dependency of the other projects.",
+  "taskQueue": [
+    "Push four work branches and open PRs once GitHub App repository access is verified; merge only with explicit approval.",
+    "AWENET: restoration PR first, then CI rustfmt/compile/test evidence, then storage pending-state bounds.",
+    "AWEOS: CI make image + make test-qemu for current BIOS/UEFI boot evidence.",
+    "Cellkernel: CI cargo test/clippy for W^X change, then ELF planner wired into UEFI entry behind signed-image verifier.",
+    "33ID: cross-project conformance checks executed in each project CI."
+  ]
+}

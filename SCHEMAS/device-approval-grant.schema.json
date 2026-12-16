@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://33id.awe/schemas/device-approval-grant.schema.json",
+  "title": "33ID Device Approval Grant v1 (local-only)",
+  "description": "Local operator grant signed by the device's own key (status approved-local-only). This is NOT remote authentication or account approval; no other party approved the device. Semantic rules (expiry, TTL cap 10080 min, identityId derivation, signature, binding to the request challenge/scope) are enforced by tools/device-approval-check.mjs; see IDENTITY/DEVICE-APPROVAL-CONTRACT.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "kind", "algorithm", "identityId", "challenge", "scope", "grantedAt", "expiresAt", "grantedAtEpoch", "expiresAtEpoch", "publicKey", "signature", "status"],
+  "properties": {
+    "version": { "const": 1 },
+    "kind": { "const": "aweos-device-approval-grant" },
+    "algorithm": { "const": "Ed25519" },
+    "identityId": { "type": "string", "pattern": "^33id:ed25519:[A-Za-z0-9_-]{43}$" },
+    "challenge": { "type": "string", "minLength": 40, "pattern": "^[A-Za-z0-9_-]+$" },
+    "scope": { "type": "string", "pattern": "^[A-Za-z0-9._:/-]{1,64}$" },
+    "grantedAt": { "type": "string", "format": "date-time" },
+    "expiresAt": { "type": "string", "format": "date-time" },
+    "grantedAtEpoch": { "type": "integer", "minimum": 0 },
+    "expiresAtEpoch": { "type": "integer", "minimum": 0 },
+    "publicKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" },
+    "status": { "const": "approved-local-only" },
+    "note": { "type": "string" }
+  }
+}
