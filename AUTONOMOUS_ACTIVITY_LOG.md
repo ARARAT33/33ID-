@@ -213,3 +213,32 @@ Local clones: `~/workspace/awe-ecosystem/repos/{33ID-,AWENET,AWEOS-sparse,AWE_OS
   manifest/registry/four-project checks OK, jsonschema VALID.
 - Blockers unchanged: GitHub contents-write 403; no Rust toolchain;
   manifests' auditedCommit lags HEAD by design of refresh commits.
+
+### 2026-12-16 17:06–17:40 +04 maximum-mode batch (scheduled; Rust verified)
+- Environment correction: cargo 1.100.1 stable + nightly ARE installed
+  (~/.cargo/bin); earlier "no Rust toolchain" blocker is obsolete.
+  QEMU still absent. All four trees clean at start.
+- AWENET feat/test-performance-20261216: cargo check --workspace
+  --all-targets exit 0. cargo test initially exceeded 240s: bound
+  tests catalog_is_bounded_per_seller_and_in_total and verifier_net
+  registry_is_bounded perform thousands of real Ed25519 operations
+  against unoptimized curve25519-dalek. Fix 35b9df3: dev-profile
+  opt-level=3 for crypto dependencies only. Observed after:
+  cargo test --workspace 744 passed (706 core in 10.75s), exit 0.
+  6b0e717: cargo +nightly fmt --all (7 files), fmt --check clean,
+  tests re-run 744 passed. LOCAL at log time.
+- Cellkernel feat/compile-verification-20261216b: cargo check
+  --workspace --all-targets exit 0; cargo test --workspace
+  853 passed 0 failed. 3a13bc9 cargo fmt --all (9 files), retest
+  853. 9cdebf4 removed stray #![no_std] from 11 non-root aweloader
+  modules (clippy crate-root warnings 11 -> 0), retest 853.
+  Push via push_files chunks started: remote branch
+  feat/compile-verification-20261216b created, part 1/6 landed
+  (4eefe64); remaining chunks in flight at log time, completion
+  NOT yet verified. Chunk size had to drop 350k -> 90k (argv limit).
+- AWEOS: make test-shell PASS exit 0 (observed this run). No change.
+- 33ID-: node --test tools/*.test.mjs 78/78 pass (observed). No
+  code change this cycle beyond these logs.
+- Blockers: QEMU absent (no boot evidence); AWENET restoration push
+  (246 files incl. 3 binaries push_files cannot carry) still pending;
+  push chunks are slow (approval per call).

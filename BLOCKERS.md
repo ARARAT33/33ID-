@@ -1,18 +1,13 @@
 # Blockers
 
-Last updated: 2026-12-16 16:15 +04
+Last updated: 2026-12-16 17:40 +04
 
-1. **GitHub contents-write 403** — `github push-files` fails with
-   `403 Resource not accessible by integration` (observed twice,
-   ~16:07 and 16:10). Branch creation works; file-content push does not.
-   Needs Ararat: GitHub App installation must include AWEOS,
-   AWE_OS_Cellkernel, AWENET, 33ID- with write access. Until then: local
-   commits only, no PRs, no CI verdicts. Scheduled runs must NOT retry
-   content push repeatedly (approval spam); retry once after Ararat
-   confirms the permission change in chat.
-2. **No Rust toolchain locally** — cargo/rustc/qemu absent; apt install
-   timed out in an earlier session. AWENET/Cellkernel Rust changes are
-   uncompiled; compile/test/boot evidence requires GitHub CI after push.
+1. **Push throughput** — push_files works but each chunk needs
+   approval and takes minutes; chunks must stay <=90k (argv limit).
+   AWENET restoration is 246 files / ~84k lines: many chunks.
+2. **No QEMU** — cargo 1.100.1 stable+nightly installed and used
+   (AWENET 744, Cellkernel 853 tests pass); boot evidence still
+   impossible locally.
 3. **AWENET binary files** — restoration includes icon.ico, icon.png,
    bin/windows-x86_64/awe-node.exe; text snapshot push cannot carry them.
    Awaiting Ararat's choice: push restoration without them, or wait for
