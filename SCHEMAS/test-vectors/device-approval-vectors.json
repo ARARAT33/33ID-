@@ -1,0 +1,456 @@
+{
+  "description": "33ID device-approval v1 conformance vectors. validRequest/validGrant carry a real Ed25519 signature from a throwaway key (private key discarded, never committed) over the canonical payloads in IDENTITY/DEVICE-APPROVAL-CONTRACT.md. Evaluate expiry at nowEpoch. Each invalid case must be rejected (fail-closed) with an error containing its expectError substring, never by crashing the checker; epoch seconds must lie in 0..253402300799 (1970-9999).",
+  "contractVersion": 1,
+  "nowEpoch": 1798761660,
+  "validRequest": {
+    "version": 1,
+    "kind": "aweos-device-approval-request",
+    "algorithm": "Ed25519",
+    "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+    "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+    "audience": "https://33id.awe/local-device-approval",
+    "scope": "local-device-use",
+    "issuedAt": "2027-01-01T00:00:00Z",
+    "expiresAt": "2027-01-01T01:00:00Z",
+    "issuedAtEpoch": 1798761600,
+    "expiresAtEpoch": 1798765200,
+    "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+    "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+    "status": "pending-local",
+    "note": "Signed local approval request. No remote party has seen or approved this request."
+  },
+  "validGrant": {
+    "version": 1,
+    "kind": "aweos-device-approval-grant",
+    "algorithm": "Ed25519",
+    "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+    "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+    "scope": "local-device-use",
+    "grantedAt": "2027-01-01T00:00:00Z",
+    "expiresAt": "2027-01-02T00:00:00Z",
+    "grantedAtEpoch": 1798761600,
+    "expiresAtEpoch": 1798848000,
+    "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+    "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+    "status": "approved-local-only",
+    "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+  },
+  "invalidRequests": [
+    {
+      "name": "forged approved status",
+      "expectError": "status",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "approved",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "wrong audience",
+      "expectError": "audience",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://evil.example/approve",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "expired at evaluation time",
+      "expectError": "expired",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2026-12-31T22:01:00Z",
+        "expiresAt": "2026-12-31T23:01:00Z",
+        "issuedAtEpoch": 1798754460,
+        "expiresAtEpoch": 1798758060,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "ttl over 1440 minutes",
+      "expectError": "TTL",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798851600,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "tampered challenge breaks signature",
+      "expectError": "signature",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "identityId not derived from publicKey",
+      "expectError": "identityId",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "unknown extra field",
+      "expectError": "unknown field",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request.",
+        "remoteApprover": "someone"
+      }
+    },
+    {
+      "name": "missing signature",
+      "expectError": "signature",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "epoch/ISO mismatch",
+      "expectError": "issuedAt",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-06-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "issuedAtEpoch far future (checker must not crash)",
+      "expectError": "out of range",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 999999999999999,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "expiresAtEpoch past year 9999",
+      "expectError": "out of range",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": 1798761600,
+        "expiresAtEpoch": 253402300800,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    },
+    {
+      "name": "issuedAtEpoch negative",
+      "expectError": "out of range",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-request",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "audience": "https://33id.awe/local-device-approval",
+        "scope": "local-device-use",
+        "issuedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-01T01:00:00Z",
+        "issuedAtEpoch": -1,
+        "expiresAtEpoch": 1798765200,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "W8QrIAZbHywtkjf47D8SZMOqq5IzMCOQpqNTOUXOGY0oMnl5V29EMGVUNNYBk8nhdXfTV3KW1HYMsxjHyoyWCg",
+        "status": "pending-local",
+        "note": "Signed local approval request. No remote party has seen or approved this request."
+      }
+    }
+  ],
+  "invalidGrants": [
+    {
+      "name": "remote approval claim",
+      "expectError": "status",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "local-device-use",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T00:00:00Z",
+        "grantedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798848000,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    },
+    {
+      "name": "expired grant",
+      "expectError": "expired",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "local-device-use",
+        "grantedAt": "2026-12-30T23:01:00Z",
+        "expiresAt": "2027-01-01T00:00:00Z",
+        "grantedAtEpoch": 1798671660,
+        "expiresAtEpoch": 1798761600,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    },
+    {
+      "name": "ttl over 10080 minutes",
+      "expectError": "TTL",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "local-device-use",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-09T02:26:40Z",
+        "grantedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1799461600,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    },
+    {
+      "name": "tampered scope breaks signature",
+      "expectError": "signature",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "admin",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T00:00:00Z",
+        "grantedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798848000,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    },
+    {
+      "name": "grantedAtEpoch far past (checker must not crash)",
+      "expectError": "out of range",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "local-device-use",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T00:00:00Z",
+        "grantedAtEpoch": -999999999999999,
+        "expiresAtEpoch": 1798848000,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    },
+    {
+      "name": "expiresAtEpoch far future (checker must not crash)",
+      "expectError": "out of range",
+      "record": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "local-device-use",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T00:00:00Z",
+        "grantedAtEpoch": 1798761600,
+        "expiresAtEpoch": 999999999999999,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    }
+  ],
+  "invalidPairs": [
+    {
+      "name": "grant challenge does not match request",
+      "expectError": "challenge",
+      "grant": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "scope": "local-device-use",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T00:00:00Z",
+        "grantedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798848000,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    },
+    {
+      "name": "grant scope does not match request",
+      "expectError": "scope",
+      "grant": {
+        "version": 1,
+        "kind": "aweos-device-approval-grant",
+        "algorithm": "Ed25519",
+        "identityId": "33id:ed25519:Rk7gRbX86OZW5D1pQkPZNVqJPrE27WWEsy7K4-Vwu4g",
+        "challenge": "GSlAPhs672dLr1kP9EkSVhvJRRGD5wjIkiPdKswzeYY",
+        "scope": "other-scope",
+        "grantedAt": "2027-01-01T00:00:00Z",
+        "expiresAt": "2027-01-02T00:00:00Z",
+        "grantedAtEpoch": 1798761600,
+        "expiresAtEpoch": 1798848000,
+        "publicKey": "eVAsBNUXWU9DgrDP3pEz42nx7sQ1MM2e3wcuU3FZJi0",
+        "signature": "jcGgg0vhVxZ5Kv9XEWsAK0RnIBBKcRTRQG4mCbBXX3yHchjC6dAgwyul2AY2zkA4PFNOp22W8Ap-V0tWbh8VCw",
+        "status": "approved-local-only",
+        "note": "Local operator grant signed by the device key. This is NOT remote authentication or account approval."
+      }
+    }
+  ]
+}

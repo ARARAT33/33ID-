@@ -65,3 +65,17 @@ A project must pass all requirements of a level before claiming it. A high score
 For each audit record: project, repository, commit SHA, audited version, date, auditor, scope, requirement IDs, evidence links, test commands/results, category scores, grade, maturity level, exceptions, known risks and next actions.
 
 Scores must include the audited commit and date. They expire after a breaking release or 180 days, whichever comes first.
+
+## 7. Automation
+
+`tools/maturity-score.mjs <audit-record.json> [--as-of YYYY-MM-DD]` computes
+the score from an explicit audit record (project, full auditedCommit SHA,
+auditedAt, per-category requirements with status + evidence, gates,
+maturityEvidence) and nothing else. Credit: verified 1, implemented 0.75,
+partial 0.5, planned/not-implemented/not-assessed 0. Any credit without
+evidence, any not-assessed requirement, a missing category, false claims,
+or an audit older than 180 days yields `score: null` / "Not graded" rather
+than a partial number. Mandatory gates from §4 cap the grade; claimed
+maturity above the evidence-backed level is an error. Covered by
+`tools/maturity-score.test.mjs` in CI. The tool assigns no scores by itself:
+a human auditor still supplies the record and its evidence.

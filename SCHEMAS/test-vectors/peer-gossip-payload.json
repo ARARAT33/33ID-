@@ -1,0 +1,45 @@
+{
+  "announcements": [
+    {
+      "version": 1,
+      "kind": "33id-peer-identity-announcement",
+      "algorithm": "Ed25519",
+      "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+      "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+      "project": "AWENET",
+      "subjectKind": "awenet-peer",
+      "status": "local-unapproved",
+      "capabilities": [
+        "awenet.peer",
+        "awenet.storage"
+      ],
+      "nonce": "OafPAb0_MoKfa3hQrzYzI7B60fVzQ2lqdA_gKW9dw6k",
+      "issuedAt": "2027-01-01T00:00:00Z",
+      "expiresAt": "2027-01-01T01:00:00Z",
+      "issuedAtEpoch": 1798761600,
+      "expiresAtEpoch": 1798765200,
+      "signature": "UdYP5UmRmaUj4wVd8xlENwpna5QT3FzHl6fnwcnywvzH2GoC1AA4guOUyUQRh4MnoECcSDfdrbBOajYVihmUCA",
+      "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+    },
+    {
+      "version": 1,
+      "kind": "33id-peer-identity-announcement",
+      "algorithm": "Ed25519",
+      "identityId": "33id:ed25519:gM5ttWkEM2FGrRoYewmnuPmP-mGcofBInWnmnsJj4D8",
+      "publicKey": "Dm2Z2D9OuE1JZSHXgdsmiHuuJLGT1DQKjrn6W0kMMI0",
+      "project": "AWEOS",
+      "subjectKind": "aweos-device",
+      "status": "local-unapproved",
+      "capabilities": [
+        "aweos.device"
+      ],
+      "nonce": "40O0oix0HJLVIZNYI7B8v4PJNNFPFbeKlRRv_lzxZxw",
+      "issuedAt": "2027-01-01T00:00:00Z",
+      "expiresAt": "2027-01-01T01:00:00Z",
+      "issuedAtEpoch": 1798761600,
+      "expiresAtEpoch": 1798765200,
+      "signature": "ySZxvhfhNpTfmhREejRgFQxO6EiCSa7hJhjei1KVCcvSp0JEyo9ITG3DnRsWOlM3KBJiL9GpjLyUbAHZM3NzCQ",
+      "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+    }
+  ]
+}

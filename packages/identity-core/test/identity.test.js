@@ -106,3 +106,22 @@ test("deletes only the local key record", async () => {
   await identity.delete();
   assert.equal(await identity.getPublicIdentity(), null);
 });
+
+test("rejects non-canonical base64url aliases of publicKey/signature", async () => {
+  const identity = createLocalIdentity({ cryptoApi, store: createMemoryIdentityStore() });
+  await identity.create();
+  const proof = await identity.signChallenge({
+    challenge: "random-server-challenge-123456",
+    audience: "https://awe.example",
+    expiresAt: new Date(Date.now() + 60000).toISOString()
+  });
+  const B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const aliasOf = (s) => s.slice(0, -1) + B64URL[B64URL.indexOf(s.at(-1)) + 1];
+  for (const field of ["publicKey", "signature"]) {
+    const aliased = { ...proof, [field]: aliasOf(proof[field]) };
+    assert.notEqual(aliased[field], proof[field]);
+    assert.equal(await verifyIdentityProof(aliased, {
+      cryptoApi, expectedAudience: "https://awe.example"
+    }), false, `${field} alias must not verify`);
+  }
+});

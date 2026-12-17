@@ -1,0 +1,241 @@
+{
+    "$id": "https://33id.awe/schemas/account-aggregation.schema.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "One-account aggregation manifest v1: one account root identity linked to per-project enrollments (AWENET/AWEOS/AWE_OS_Cellkernel/33ID-), each embedding its full signed local-unapproved peer-identity announcement and a link-consent signature by the enrollment key; the account root signs the enrollment list. Status is always linked-local-only: linking proves key possession and consent to link only. The only approval path is the optional embedded holderConsent (account root/holder signature over a digest of this exact manifest), yielding holder-approved-local-only; never third-party approval or account authentication. See IDENTITY/ACCOUNT-AGGREGATION-CONTRACT.md; tools/account-aggregation-check.mjs is the executable conformance check (signatures, TTL, derivation, duplicate/unknown-project rejection).",
+    "properties": {
+        "accountId": {
+            "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "accountPublicKey": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "algorithm": {
+            "const": "Ed25519"
+        },
+        "enrollments": {
+            "items": {
+                "additionalProperties": false,
+                "properties": {
+                    "announcement": {
+                        "$ref": "https://33id.awe/schemas/peer-identity-announcement.schema.json"
+                    },
+                    "deviceApproval": {
+                        "additionalProperties": false,
+                        "properties": {
+                            "grant": {
+                                "$ref": "https://33id.awe/schemas/device-approval-grant.schema.json"
+                            },
+                            "request": {
+                                "$ref": "https://33id.awe/schemas/device-approval-request.schema.json"
+                            }
+                        },
+                        "required": [
+                            "request"
+                        ],
+                        "type": "object"
+                    },
+                    "identityId": {
+                        "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                        "type": "string"
+                    },
+                    "linkSignature": {
+                        "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+                        "type": "string"
+                    },
+                    "project": {
+                        "enum": [
+                            "AWENET",
+                            "AWEOS",
+                            "AWE_OS_Cellkernel",
+                            "33ID-"
+                        ]
+                    },
+                    "publicKey": {
+                        "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                        "type": "string"
+                    },
+                    "subjectKind": {
+                        "enum": [
+                            "awenet-peer",
+                            "aweos-device",
+                            "cellkernel-node",
+                            "33id-governance"
+                        ]
+                    }
+                },
+                "required": [
+                    "announcement",
+                    "identityId",
+                    "linkSignature",
+                    "project",
+                    "publicKey",
+                    "subjectKind"
+                ],
+                "type": "object"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+        },
+        "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "expiresAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "holderConsent": {
+            "additionalProperties": false,
+            "description": "Optional account holder consent / approval v1: the account root (holder) key signs an approve-enrollments-local-only statement bound by SHA-256 manifestDigest to this exact manifest (canonical aggregation payload + root signature). Only a checker-valid holderConsent makes approved > 0, as holder-approved-local-only; never third-party/governance approval, never authentication. Signature, digest binding, expiry (never outliving the manifest), and approvedProjects == enrolled projects are enforced by tools/account-aggregation-check.mjs.",
+            "properties": {
+                "accountId": {
+                    "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "accountPublicKey": {
+                    "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "algorithm": {
+                    "const": "Ed25519"
+                },
+                "approvedProjects": {
+                    "items": {
+                        "enum": [
+                            "AWENET",
+                            "AWEOS",
+                            "AWE_OS_Cellkernel",
+                            "33ID-"
+                        ]
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                },
+                "expiresAt": {
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "expiresAtEpoch": {
+                    "maximum": 253402300799,
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "issuedAt": {
+                    "format": "date-time",
+                    "type": "string"
+                },
+                "issuedAtEpoch": {
+                    "maximum": 253402300799,
+                    "minimum": 0,
+                    "type": "integer"
+                },
+                "kind": {
+                    "const": "33id-account-holder-consent"
+                },
+                "manifestDigest": {
+                    "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "manifestNonce": {
+                    "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "nonce": {
+                    "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "note": {
+                    "const": "Account holder consent. holder-approved-local-only: the account root key approved exactly the enrollments of the bound manifest for local use; this is not third-party or governance approval and is not authentication of any account."
+                },
+                "scope": {
+                    "const": "approve-enrollments-local-only"
+                },
+                "signature": {
+                    "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+                    "type": "string"
+                },
+                "status": {
+                    "const": "holder-approved-local-only"
+                },
+                "version": {
+                    "const": 1
+                }
+            },
+            "required": [
+                "accountId",
+                "accountPublicKey",
+                "algorithm",
+                "approvedProjects",
+                "expiresAt",
+                "expiresAtEpoch",
+                "issuedAt",
+                "issuedAtEpoch",
+                "kind",
+                "manifestDigest",
+                "manifestNonce",
+                "nonce",
+                "scope",
+                "signature",
+                "status",
+                "version"
+            ],
+            "type": "object"
+        },
+        "issuedAt": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "issuedAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "kind": {
+            "const": "33id-account-aggregation"
+        },
+        "nonce": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "note": {
+            "enum": [
+                "One-account aggregation manifest. linked-local-only: linking proves key possession and consent to link only; no party has approved this account and this is not authentication of any account.",
+                "One-account aggregation manifest with account holder consent. linked-local-only, holder-approved-local-only: the account root key approved exactly these enrollments for local use; no third party has approved this account and this is not authentication of any account."
+            ]
+        },
+        "signature": {
+            "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+            "type": "string"
+        },
+        "status": {
+            "const": "linked-local-only"
+        },
+        "version": {
+            "const": 1
+        }
+    },
+    "required": [
+        "accountId",
+        "accountPublicKey",
+        "algorithm",
+        "enrollments",
+        "expiresAt",
+        "expiresAtEpoch",
+        "issuedAt",
+        "issuedAtEpoch",
+        "kind",
+        "nonce",
+        "signature",
+        "status",
+        "version"
+    ],
+    "title": "33ID One-Account Aggregation Manifest v1 (linked-local-only, optional holder consent)",
+    "type": "object"
+}

@@ -1,5 +1,10 @@
 # Compatibility and Versioning
 
+Release channels, changelog format, artifact/checksum/signature rules,
+support policy and the manifest `release` block are defined in
+[RELEASES.md](RELEASES.md); this document covers compatibility promises
+and breaking-change process.
+
 ## Version scheme
 
 Use Semantic Versioning (MAJOR.MINOR.PATCH) for released libraries and contracts where applicable:

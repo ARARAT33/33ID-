@@ -57,6 +57,8 @@ Its purpose is to make independently developed AWE projects work as one coherent
 
 The experimental [33ID Identity Core](packages/identity-core/README.md) creates local Ed25519 identities with non-extractable private keys and signs short-lived, HTTPS-audience-bound challenges. It is not a hosted account, recovery or federation service. See [identity implementation boundaries](IDENTITY/LOCAL-IDENTITY-IMPLEMENTATION.md).
 
+The one-account aggregation contract links one account root to per-program enrollments across AWENET, AWEOS, AWE_OS_Cellkernel and 33ID- (linked-local-only; holder consent is the only, local-only, approval path). Developers start with the [account SDK guide](IDENTITY/ACCOUNT-SDK.md); the normative contract is [ACCOUNT-AGGREGATION-CONTRACT.md](IDENTITY/ACCOUNT-AGGREGATION-CONTRACT.md), with signed conformance vectors in `SCHEMAS/test-vectors/account-contract-vectors.json` (`node tools/account-contract-vectors.mjs`).
+
 ## Executable Core pilot
 
 The experimental [AWE Core Web SDK](packages/awe-core-web/README.md) is the first executable client-side reference implementation. It includes challenge-bound handshake handling, capability-specific permission requests, a Browser Mode example and Node.js unit tests. It is **not** the installed native Core runtime or a production transport. See the [implementation status and release gates](GOVERNANCE/CORE-WEB-SDK-STATUS.md).

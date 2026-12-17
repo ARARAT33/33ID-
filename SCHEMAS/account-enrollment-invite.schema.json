@@ -1,0 +1,91 @@
+{
+    "$id": "https://33id.awe/schemas/account-enrollment-invite.schema.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "Cross-program enrollment exchange v1, step 1 (invite): the account holder invites one program (AWENET/AWEOS/AWE_OS_Cellkernel/33ID-) to consent to link under the account in the manifest identified by nonce + validity window. Signed by the account root key over the canonical 33id-enrollment-invite-v1 payload. Status is always linked-local-only: an invite is not approval, not authentication, and enrolls nothing by itself. See IDENTITY/ACCOUNT-AGGREGATION-CONTRACT.md; tools/account-enrollment-exchange.mjs is the executable conformance check (signature, TTL, derivation, project/subject pairing).",
+    "properties": {
+        "accountId": {
+            "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "accountPublicKey": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "algorithm": {
+            "const": "Ed25519"
+        },
+        "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "expiresAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "issuedAt": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "issuedAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "kind": {
+            "const": "33id-account-enrollment-invite"
+        },
+        "nonce": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "note": {
+            "const": "Account enrollment invite. linked-local-only: this invite asks one program identity to consent to link under this account; it is not approval, not authentication, and enrolls nothing by itself."
+        },
+        "project": {
+            "enum": [
+                "AWENET",
+                "AWEOS",
+                "AWE_OS_Cellkernel",
+                "33ID-"
+            ]
+        },
+        "signature": {
+            "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+            "type": "string"
+        },
+        "status": {
+            "const": "linked-local-only"
+        },
+        "subjectKind": {
+            "enum": [
+                "awenet-peer",
+                "aweos-device",
+                "cellkernel-node",
+                "33id-governance"
+            ]
+        },
+        "version": {
+            "const": 1
+        }
+    },
+    "required": [
+        "accountId",
+        "accountPublicKey",
+        "algorithm",
+        "expiresAt",
+        "expiresAtEpoch",
+        "issuedAt",
+        "issuedAtEpoch",
+        "kind",
+        "nonce",
+        "project",
+        "signature",
+        "status",
+        "subjectKind",
+        "version"
+    ],
+    "title": "33ID Account Enrollment Invite v1 (linked-local-only)",
+    "type": "object"
+}

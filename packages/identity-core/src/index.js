@@ -126,6 +126,11 @@ export async function verifyIdentityProof(proof, {
     return false;
   }
   if (publicBytes.byteLength !== 32 || signatureBytes.byteLength !== 64) return false;
+  // Canonical base64url only: a padding-bit flip in the last character
+  // decodes to the same bytes, giving one key/signature several string
+  // forms. Re-encoding must round-trip exactly.
+  if (bytesToBase64Url(publicBytes) !== proof.publicKey ||
+      bytesToBase64Url(signatureBytes) !== proof.signature) return false;
   const digest = new Uint8Array(await cryptoApi.subtle.digest("SHA-256", publicBytes));
   const expectedId = "33id:ed25519:" + bytesToBase64Url(digest);
   if (expectedId !== proof.identityId) return false;

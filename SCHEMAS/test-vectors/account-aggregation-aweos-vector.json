@@ -1,0 +1,49 @@
+{
+  "description": "33ID one-account aggregation v1 AWEOS-producer conformance fixture. validManifest was emitted verbatim by the real AWEOS producer (awe-device-identity account-manifest, AWEOS local commit dea4165) from a throwaway fixture identity root: the AWEOS device identity is enrolled under a locally persisted account root with two-sided Ed25519 signing (device link consent + root enrollment-list signature), status linked-local-only, approved 0. AWENET, AWE_OS_Cellkernel and 33ID- are honestly missing (their keys never consented). Private keys were discarded with the fixture root, never committed. Evaluate at nowEpoch.",
+  "contractVersion": 1,
+  "nowEpoch": 1797471597,
+  "validManifest": {
+    "version": 1,
+    "kind": "33id-account-aggregation",
+    "algorithm": "Ed25519",
+    "accountId": "33id:ed25519:6RbJWSLJ7JtHGtc5yIyKo7NvdbfJqZc9E1cu7nBsx8s",
+    "accountPublicKey": "iCPpBU2Y0FwWfDQb8HPiP0y_UJebVh0M8hdMdsaIsJk",
+    "status": "linked-local-only",
+    "enrollments": [
+      {
+        "project": "AWEOS",
+        "subjectKind": "aweos-device",
+        "identityId": "33id:ed25519:8Z_Or5w5jkVc1k1Si-yfJJHBFNTZFHkyvTCYmAWIq8k",
+        "publicKey": "xDLrYne6GyIDEbi0ba1cNSfUb9ubrPuriiHaGQl-3Pc",
+        "announcement": {
+          "version": 1,
+          "kind": "33id-peer-identity-announcement",
+          "algorithm": "Ed25519",
+          "identityId": "33id:ed25519:8Z_Or5w5jkVc1k1Si-yfJJHBFNTZFHkyvTCYmAWIq8k",
+          "publicKey": "xDLrYne6GyIDEbi0ba1cNSfUb9ubrPuriiHaGQl-3Pc",
+          "project": "AWEOS",
+          "subjectKind": "aweos-device",
+          "status": "local-unapproved",
+          "capabilities": [
+            "aweos-device"
+          ],
+          "nonce": "a5BewZbazleKUSJaH_PE5R8t9CZRQP90ovvozyjXa5k",
+          "issuedAt": "2026-12-17T01:38:57Z",
+          "expiresAt": "2026-12-17T02:38:57Z",
+          "issuedAtEpoch": 1797471537,
+          "expiresAtEpoch": 1797475137,
+          "signature": "q6CCmtEIvJmGRg-EO1RQIkwP-evu-tymhSCktZXNT-IYTQMeeQhz-c6oPw06KzXg4d7b4i7BEYFiNjQjjG3zBw",
+          "note": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+        },
+        "linkSignature": "axcsVKEIcxAxaYTEfB4-I02DaxxS-mx0t3pDrX9auNRdvbiLKOlrr_PQkRkEVks4FbK-z6xdkMoQisN1nvQzAQ"
+      }
+    ],
+    "nonce": "gKMbNfqaNt4BVL58H2SrvBVAQlFWtrf_KNzksNux0sg",
+    "issuedAt": "2026-12-17T01:38:57Z",
+    "expiresAt": "2026-12-17T02:38:57Z",
+    "issuedAtEpoch": 1797471537,
+    "expiresAtEpoch": 1797475137,
+    "signature": "pj9-njNVBHF1fSm-J8Bhl1gtLe8c4LoWRnvX93ibY4PKdQsMayz9WPbVuYqUbQeZlzt728Cpu5OjXHkpyZOeBg",
+    "note": "One-account aggregation manifest. linked-local-only: linking proves key possession and consent to link only; no party has approved this account and this is not authentication of any account."
+  }
+}

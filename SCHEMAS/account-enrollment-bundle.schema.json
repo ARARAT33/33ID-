@@ -1,0 +1,132 @@
+{
+    "$id": "https://33id.awe/schemas/account-enrollment-bundle.schema.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "Cross-program enrollment exchange v1, step 2 (bundle): the invited program's answer to an account-enrollment invite \u2014 its full enrollment object (signed local-unapproved announcement plus link consent signed by the enrollment key for the invite account/nonce/window), bound to the invite by accountId/project/subjectKind/inviteNonce/issuedAtEpoch/expiresAtEpoch. The enrollment drops verbatim into the assembled account-aggregation manifest. Status is always linked-local-only: a bundle is not approval and not authentication. See IDENTITY/ACCOUNT-AGGREGATION-CONTRACT.md; tools/account-enrollment-exchange.mjs is the executable conformance check (invite binding, announcement re-verification, consent signature, expiry).",
+    "properties": {
+        "accountId": {
+            "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "algorithm": {
+            "const": "Ed25519"
+        },
+        "enrollment": {
+            "additionalProperties": false,
+            "properties": {
+                "announcement": {
+                    "$ref": "https://33id.awe/schemas/peer-identity-announcement.schema.json"
+                },
+                "deviceApproval": {
+                    "additionalProperties": false,
+                    "properties": {
+                        "grant": {
+                            "$ref": "https://33id.awe/schemas/device-approval-grant.schema.json"
+                        },
+                        "request": {
+                            "$ref": "https://33id.awe/schemas/device-approval-request.schema.json"
+                        }
+                    },
+                    "required": [
+                        "request"
+                    ],
+                    "type": "object"
+                },
+                "identityId": {
+                    "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "linkSignature": {
+                    "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+                    "type": "string"
+                },
+                "project": {
+                    "enum": [
+                        "AWENET",
+                        "AWEOS",
+                        "AWE_OS_Cellkernel",
+                        "33ID-"
+                    ]
+                },
+                "publicKey": {
+                    "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+                    "type": "string"
+                },
+                "subjectKind": {
+                    "enum": [
+                        "awenet-peer",
+                        "aweos-device",
+                        "cellkernel-node",
+                        "33id-governance"
+                    ]
+                }
+            },
+            "required": [
+                "announcement",
+                "identityId",
+                "linkSignature",
+                "project",
+                "publicKey",
+                "subjectKind"
+            ],
+            "type": "object"
+        },
+        "expiresAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "inviteNonce": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "issuedAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "kind": {
+            "const": "33id-account-enrollment-bundle"
+        },
+        "note": {
+            "const": "Account enrollment bundle. linked-local-only: the enrollment key consents to link under the named account for the invite window only; no party has approved this account and this is not authentication of any account."
+        },
+        "project": {
+            "enum": [
+                "AWENET",
+                "AWEOS",
+                "AWE_OS_Cellkernel",
+                "33ID-"
+            ]
+        },
+        "status": {
+            "const": "linked-local-only"
+        },
+        "subjectKind": {
+            "enum": [
+                "awenet-peer",
+                "aweos-device",
+                "cellkernel-node",
+                "33id-governance"
+            ]
+        },
+        "version": {
+            "const": 1
+        }
+    },
+    "required": [
+        "accountId",
+        "algorithm",
+        "enrollment",
+        "expiresAtEpoch",
+        "inviteNonce",
+        "issuedAtEpoch",
+        "kind",
+        "project",
+        "status",
+        "subjectKind",
+        "version"
+    ],
+    "title": "33ID Account Enrollment Bundle v1 (linked-local-only)",
+    "type": "object"
+}

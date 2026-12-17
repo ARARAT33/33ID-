@@ -1,0 +1,101 @@
+{
+    "$id": "https://33id.awe/schemas/peer-identity-announcement.schema.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "description": "Cross-project identity announcement for AWENET peers and AWEOS devices (also Cellkernel nodes and 33ID governance). Status is always local-unapproved: this record proves key possession only, never approval or account authentication. See IDENTITY/PEER-IDENTITY-CONTRACT.md; tools/peer-identity-check.mjs is the executable conformance check (signature, TTL, derivation).",
+    "properties": {
+        "algorithm": {
+            "const": "Ed25519"
+        },
+        "capabilities": {
+            "items": {
+                "pattern": "^[a-z0-9][a-z0-9._/-]{0,63}$",
+                "type": "string"
+            },
+            "maxItems": 32,
+            "type": "array",
+            "uniqueItems": true
+        },
+        "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "expiresAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "identityId": {
+            "pattern": "^33id:ed25519:[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "issuedAt": {
+            "format": "date-time",
+            "type": "string"
+        },
+        "issuedAtEpoch": {
+            "maximum": 253402300799,
+            "minimum": 0,
+            "type": "integer"
+        },
+        "kind": {
+            "const": "33id-peer-identity-announcement"
+        },
+        "nonce": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "note": {
+            "const": "Self-signed identity announcement. local-unapproved: no party has approved this peer/device; this is not authentication of any account."
+        },
+        "project": {
+            "enum": [
+                "AWENET",
+                "AWEOS",
+                "AWE_OS_Cellkernel",
+                "33ID-"
+            ]
+        },
+        "publicKey": {
+            "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+            "type": "string"
+        },
+        "signature": {
+            "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+            "type": "string"
+        },
+        "status": {
+            "const": "local-unapproved"
+        },
+        "subjectKind": {
+            "enum": [
+                "awenet-peer",
+                "aweos-device",
+                "cellkernel-node",
+                "33id-governance"
+            ]
+        },
+        "version": {
+            "const": 1
+        }
+    },
+    "required": [
+        "version",
+        "kind",
+        "algorithm",
+        "identityId",
+        "publicKey",
+        "project",
+        "subjectKind",
+        "status",
+        "capabilities",
+        "nonce",
+        "issuedAt",
+        "expiresAt",
+        "issuedAtEpoch",
+        "expiresAtEpoch",
+        "signature"
+    ],
+    "title": "33ID Peer/Device Identity Announcement v1 (self-signed, local-unapproved)",
+    "type": "object"
+}

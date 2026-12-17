@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://33id.awe/schemas/project-manifest.schema.json",
+  "title": "33ID Project Manifest (33id.json in each AWE repository)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "project",
+    "repository",
+    "role",
+    "deployment",
+    "identity",
+    "capabilities",
+    "infrastructure",
+    "conformance",
+    "auditedCommit",
+    "auditedAt"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^https://github\\.com/ARARAT33/[^/]+$"
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deployment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard",
+        "status"
+      ],
+      "properties": {
+        "standard": {
+          "const": "33ID"
+        },
+        "status": {
+          "enum": [
+            "not-implemented",
+            "planned",
+            "partial",
+            "implemented",
+            "verified"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "infrastructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paidServices",
+        "backendRequired",
+        "hosting"
+      ],
+      "properties": {
+        "paidServices": {
+          "type": "boolean"
+        },
+        "backendRequired": {
+          "type": "boolean"
+        },
+        "hosting": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "conformance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "maturityLevel",
+        "score",
+        "grade",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-assessed",
+            "documented",
+            "contracted",
+            "implemented",
+            "verified",
+            "operational"
+          ]
+        },
+        "maturityLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "grade": {
+          "enum": [
+            "A+",
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "Not graded"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "channel"
+      ],
+      "description": "Release state per STANDARDS/RELEASES.md. Optional: absence means no release state declared, never stable.",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "channel": {
+          "enum": [
+            "dev",
+            "testnet",
+            "experimental",
+            "alpha",
+            "beta",
+            "stable"
+          ]
+        },
+        "changelog": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*\\.md$"
+        },
+        "releasedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "auditedCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "auditedAt": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

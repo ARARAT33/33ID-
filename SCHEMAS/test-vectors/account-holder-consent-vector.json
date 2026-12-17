@@ -1,0 +1,142 @@
+{
+  "description": "33ID holder consent / approval v1 conformance fixture: all four programs enrolled in one account-aggregation manifest, then the account holder (root key) signed an embedded holderConsent (approve-enrollments-local-only, SHA-256 manifestDigest binding, approvedProjects = all four enrolled projects) via tools/account-holder-consent.mjs approveManifest. Evaluate at nowEpoch: checker rc=0, approved 4, holderApproval holder-approved-local-only, authenticated false, status still linked-local-only. Provenance (2026-12-17): five throwaway Ed25519 keys (account root + one per program) generated for this fixture; private keys discarded and never committed. Holder approval is the holder approving their own enrollments locally only: not third-party/governance approval, not authentication. The same manifest without holderConsent reports approved 0.",
+  "contractVersion": 1,
+  "nowEpoch": 1800000000,
+  "validManifest": {
+    "version": 1,
+    "kind": "33id-account-aggregation",
+    "algorithm": "Ed25519",
+    "accountId": "33id:ed25519:s5iNOPHbQILQURalAxF1bGqsjP4GkmUKzbetTatQunc",
+    "accountPublicKey": "QfBcZqpnlA_P-kHA2Z5x45iqOpqjV7A1goqkrDkluBA",
+    "status": "linked-local-only",
+    "enrollments": [
+      {
+        "project": "AWENET",
+        "subjectKind": "awenet-peer",
+        "identityId": "33id:ed25519:Vm1BveLh9f97kEfdfmt_spiDgxpRaLsAQ3X716xQazg",
+        "publicKey": "yvvJDjL5nAdCvB-w8a9U4uP-w2N9hIN1RTdZXzbTRP8",
+        "announcement": {
+          "version": 1,
+          "kind": "33id-peer-identity-announcement",
+          "algorithm": "Ed25519",
+          "identityId": "33id:ed25519:Vm1BveLh9f97kEfdfmt_spiDgxpRaLsAQ3X716xQazg",
+          "publicKey": "yvvJDjL5nAdCvB-w8a9U4uP-w2N9hIN1RTdZXzbTRP8",
+          "project": "AWENET",
+          "subjectKind": "awenet-peer",
+          "status": "local-unapproved",
+          "capabilities": [],
+          "nonce": "QNHv41AmPeDBvCDl8oXqQuaje2_mUY67RuwEbvtGECQ",
+          "issuedAt": "2027-01-15T07:59:00Z",
+          "expiresAt": "2027-01-15T08:59:00Z",
+          "issuedAtEpoch": 1799999940,
+          "expiresAtEpoch": 1800003540,
+          "signature": "1adRaj8xjzm8aTaO5rW8D6vhmLdNe6YiVugCkAa0lpe5UWW_3PkbCCfU3Q2gYV3AhPNLOT7MKm2sguAaKGXkDw"
+        },
+        "linkSignature": "SO4pUozpoTcqhHNYChIEGOx-RYdyPicBZzpFX58TMAzr-9S7JYoMnSYdtecZi-xUG3TE0JVFzMVX3YH4fhqTCA"
+      },
+      {
+        "project": "AWEOS",
+        "subjectKind": "aweos-device",
+        "identityId": "33id:ed25519:-3OmsL3UWPbnWmMifVJWLZopETVxE2UqQh3LNf10ljA",
+        "publicKey": "QPz-DokJ2Fl28mNkRaUb6suNZ3GlxdV8Uq9UAYJY5IE",
+        "announcement": {
+          "version": 1,
+          "kind": "33id-peer-identity-announcement",
+          "algorithm": "Ed25519",
+          "identityId": "33id:ed25519:-3OmsL3UWPbnWmMifVJWLZopETVxE2UqQh3LNf10ljA",
+          "publicKey": "QPz-DokJ2Fl28mNkRaUb6suNZ3GlxdV8Uq9UAYJY5IE",
+          "project": "AWEOS",
+          "subjectKind": "aweos-device",
+          "status": "local-unapproved",
+          "capabilities": [],
+          "nonce": "E3MjzcIOpxwnz54MxEv74wfVaTqxpxyjtP5gq0t4af8",
+          "issuedAt": "2027-01-15T07:59:00Z",
+          "expiresAt": "2027-01-15T08:59:00Z",
+          "issuedAtEpoch": 1799999940,
+          "expiresAtEpoch": 1800003540,
+          "signature": "A_WYupoTUdgoa829EkXIDg-gtFblOdnJIuNkvNEgEaDR2d5_nGj0dwyxvL7PThnwC8D8LWRlDLTowH4drpwvAg"
+        },
+        "linkSignature": "SnbmeTdZCfveW2BGDDCA3TgCMuDGM6VUQ_zDATMhuN90dl2AzALCl2rdmQQ28ezRKviWYjzqwZmR00378eCzCg"
+      },
+      {
+        "project": "AWE_OS_Cellkernel",
+        "subjectKind": "cellkernel-node",
+        "identityId": "33id:ed25519:0yTpGMFkHIGIcGksz769sTNKGOd1XP5YYbR552AEcZM",
+        "publicKey": "ZI-Obx1Bau-KQSJRIrAfs7tQf0U1UKy6q_AK4d1N6lg",
+        "announcement": {
+          "version": 1,
+          "kind": "33id-peer-identity-announcement",
+          "algorithm": "Ed25519",
+          "identityId": "33id:ed25519:0yTpGMFkHIGIcGksz769sTNKGOd1XP5YYbR552AEcZM",
+          "publicKey": "ZI-Obx1Bau-KQSJRIrAfs7tQf0U1UKy6q_AK4d1N6lg",
+          "project": "AWE_OS_Cellkernel",
+          "subjectKind": "cellkernel-node",
+          "status": "local-unapproved",
+          "capabilities": [],
+          "nonce": "lI4iJ-UGLOcBD7hgqoAepVf0Jzj2R0zASDOnyPHQf8I",
+          "issuedAt": "2027-01-15T07:59:00Z",
+          "expiresAt": "2027-01-15T08:59:00Z",
+          "issuedAtEpoch": 1799999940,
+          "expiresAtEpoch": 1800003540,
+          "signature": "bgMhHngTLPhMSNeCL2Pp28FhJ0sUaq6fNk_6Ibtupf-sPeVThwTtegmgiSbd3rGaMnlIKwxnXD8Cusf1BiyrDg"
+        },
+        "linkSignature": "05Q70MtglbXPdOepgwXx466GvyOqwk8mHlIW9kR7aFup4doORCcpzFjNoxHfS1Tsp10_QsegIxzBz6qlxzdtCA"
+      },
+      {
+        "project": "33ID-",
+        "subjectKind": "33id-governance",
+        "identityId": "33id:ed25519:ng445_Kvv52owcD9uVTj14lu5XdoGXRSv1l42GFAuRM",
+        "publicKey": "ss8XVQnMDsNSrXm30uUOvkIVl-uhFAuOlmWoArYt0YI",
+        "announcement": {
+          "version": 1,
+          "kind": "33id-peer-identity-announcement",
+          "algorithm": "Ed25519",
+          "identityId": "33id:ed25519:ng445_Kvv52owcD9uVTj14lu5XdoGXRSv1l42GFAuRM",
+          "publicKey": "ss8XVQnMDsNSrXm30uUOvkIVl-uhFAuOlmWoArYt0YI",
+          "project": "33ID-",
+          "subjectKind": "33id-governance",
+          "status": "local-unapproved",
+          "capabilities": [],
+          "nonce": "PjIyNIMad9pv7gnEQx1Rm24b9nWSFrJ7UQlA6OJKg7o",
+          "issuedAt": "2027-01-15T07:59:00Z",
+          "expiresAt": "2027-01-15T08:59:00Z",
+          "issuedAtEpoch": 1799999940,
+          "expiresAtEpoch": 1800003540,
+          "signature": "8Y0ej8VAKxZ7Ju6DF_cMhB8mLGxM37JsoW77QQxf0XsB6rPRqC_ee3n3Hu3hc06h9KWuXuG0CF_1RL5W1aK0Dw"
+        },
+        "linkSignature": "Z1NEb30koI8xpI20ofslh8VTaa-EsQ-aZqHdIhyto6IXHfV45M7pNlGYSDBHER2vDHIFZz-4VeQa5Wp8CqmNAg"
+      }
+    ],
+    "nonce": "p368jwlnvxvuBDdbUuz5uUPpQEW8-kWgZUSoJgA1by4",
+    "issuedAt": "2027-01-15T07:59:00Z",
+    "expiresAt": "2027-01-15T08:59:00Z",
+    "issuedAtEpoch": 1799999940,
+    "expiresAtEpoch": 1800003540,
+    "signature": "PnHYDRaYQDjWidWdr5W968jGzyXL3x12ECdazq0J2fhGKU-YtZMrXtUXAzpwfJSWP-60PLB7-x2_dskCNvMPCg",
+    "note": "One-account aggregation manifest with account holder consent. linked-local-only, holder-approved-local-only: the account root key approved exactly these enrollments for local use; no third party has approved this account and this is not authentication of any account.",
+    "holderConsent": {
+      "version": 1,
+      "kind": "33id-account-holder-consent",
+      "algorithm": "Ed25519",
+      "accountId": "33id:ed25519:s5iNOPHbQILQURalAxF1bGqsjP4GkmUKzbetTatQunc",
+      "accountPublicKey": "QfBcZqpnlA_P-kHA2Z5x45iqOpqjV7A1goqkrDkluBA",
+      "scope": "approve-enrollments-local-only",
+      "status": "holder-approved-local-only",
+      "manifestNonce": "p368jwlnvxvuBDdbUuz5uUPpQEW8-kWgZUSoJgA1by4",
+      "manifestDigest": "x5DY5Ei3qXU2JULL4Hxbe1glZvEi1800KH80RZxBn3c",
+      "approvedProjects": [
+        "AWENET",
+        "AWEOS",
+        "AWE_OS_Cellkernel",
+        "33ID-"
+      ],
+      "nonce": "x4QJnlbgg-Rzqbe1EhivFuB8rRQDtP-xOqfzdxUia3g",
+      "issuedAt": "2027-01-15T08:00:00Z",
+      "expiresAt": "2027-01-15T08:30:00Z",
+      "issuedAtEpoch": 1800000000,
+      "expiresAtEpoch": 1800001800,
+      "note": "Account holder consent. holder-approved-local-only: the account root key approved exactly the enrollments of the bound manifest for local use; this is not third-party or governance approval and is not authentication of any account.",
+      "signature": "aFFrPuEOPMbw4ZI43ttj7RX1PaWEeIiUWbuZ78nFoos1NgfNRbcNrtK0jXXqi3AtszUPhA0Am_FNQs039cXeAg"
+    }
+  }
+}

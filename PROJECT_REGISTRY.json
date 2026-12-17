@@ -1,0 +1,260 @@
+{
+  "dependencyMap": [
+    {
+      "from": "awenet",
+      "kind": "standards-only",
+      "note": "Adopts identity interfaces/manifest; must build and run without 33ID availability.",
+      "runtime": false,
+      "to": "33id"
+    },
+    {
+      "from": "aweos",
+      "kind": "standards-only",
+      "note": "Ships 33id.json in rootfs; authentication not yet implemented.",
+      "runtime": false,
+      "to": "33id"
+    },
+    {
+      "from": "aweos",
+      "kind": "planned-client",
+      "note": "No AWENET client code exists in AWEOS yet.",
+      "runtime": false,
+      "to": "awenet"
+    },
+    {
+      "from": "cellkernel",
+      "kind": "standards-only",
+      "note": "Manifest/governance only; no runtime dependency.",
+      "runtime": false,
+      "to": "33id"
+    },
+    {
+      "from": "cellkernel",
+      "kind": "none",
+      "note": "Distinct projects; source trees must never be merged or confused.",
+      "runtime": false,
+      "to": "aweos"
+    }
+  ],
+  "generatedAt": "2026-12-17T13:44:00+04:00",
+  "owner": "ARARAT33",
+  "projects": [
+    {
+      "auditedCommit": "d1819ee8a9e8b6f7c40562f13faf91aa771becfa",
+      "defaultBranch": "main",
+      "evidence": [
+        "https://github.com/ARARAT33/33ID-/commit/e4e7df5a018cb57db48b9dcfc29fcb3f3c64a4ac",
+        "https://github.com/ARARAT33/33ID-/pull/5"
+      ],
+      "grade": "Not graded",
+      "id": "33id",
+      "implementedCapabilities": [
+        "static dashboard/registry UI with search/filter facets and per-repository detail panels; null scores shown honestly as not assessed; dashboard-data-check verifies the page renders registry fields with no fabricated scores or external resources (local f6c9772)",
+        "checker suite: registry/manifest/conformance/peer-identity/maturity/dashboard tools with tests (220/220 observed 2026-12-17 01:25 +04)",
+        "one-account overview in static dashboard generated only from checked-in registry/manifest data, honest not-approved state, no fake account or sign-in claim (local b20ba27; dashboard checkers extended, 2026-12-17)",
+        "one-account aggregation contract v1 + fail-closed checker: account root signs enrollment list, each enrollment key signs link consent, status always linked-local-only, forged/duplicate/expired claims rejected (local f8ef3ec; checker tests 18/18, tools suite 242/242, 2026-12-17)",
+        "cross-program enrollment exchange v1: invite/bundle/assemble reference implementation + checker, AWENET+AWEOS in one manifest fixture, approved 0 (local e4f1bd0, 2026-12-17)",
+        "governance enrollment producer tools/governance-identity.mjs: local operator 33ID-/33id-governance identity + account root (Ed25519 0600, fail-closed), init/announce/account-manifest/invite/bundle/assemble re-validated by contract checkers; live AWEOS+33ID- one-manifest flow checker-valid, AWENET/Cellkernel honestly missing (local e544574; governance tests 5/5, 2026-12-17)",
+        "four-program enrollment capability: all four producers exist (AWENET, AWEOS, Cellkernel host-side 419615d, 33ID governance); SCHEMAS/test-vectors/account-aggregation-four-program-vector.json enrolls AWENET+AWEOS+AWE_OS_Cellkernel+33ID- in ONE manifest, checker rc=0, missingProjects [], approved 0; dashboard renders 4 of 4 enrolled (local, 2026-12-17)",
+        "account contract SDK guide + signed conformance vectors: invite/bundle/countersign/holder-consent flow, 15 signed invalid cases rejected, linked-local-only approved 0 (local 90158fa; vectors 20/20, tools 285/285, 2026-12-17)",
+        "release/versioning standard STANDARDS/RELEASES.md + fail-closed tools/release-check.mjs (manifest release block + changelog/channel honesty, negative cases tested) wired into conformance-all; own manifest declares 0.1.0 channel dev, no release claimed (local, 2026-12-17)",
+        "registry scoring evidence refresh 2026-12-17: auditedCommit/workBranch re-observed from local repo HEADs (all unpushed local commits; evidence URLs still pin last pushed commits); scores stay null/not graded - no complete maturity audit record exists yet, evidence gates not met",
+        "evidence refresh 2026-12-17 ~12:08 +04: cross-producer integration suite across all four programs (local d2d45a9) + AWENET invite legs via real awe-node API (local 3d3a783), dashboard renders sibling release blocks from supplied manifests (local ea9b0dc), security audit refresh with scores staying null (local 161873a); auditedCommit/workBranch re-observed from local HEADs, all unpushed",
+        "evidence refresh 2026-12-17 ~12:55 +04: 9 commits since previous audited 7d98fc4 observed via git log - chore(registry): evidence refresh from observed 12:08 local heads + dashboard rebuild (local e244756); docs(log): WAVE-15 evidence (cap-policy integrity, cargo audit, toast keys, criteria refresh) (local 15f6e6e); ci: conformance-all gate + reusable sibling workflow (local-only, dry-run verified) (local 046f731); docs(log): 12:23 cycle evidence - caps cd41e33, cosign UI 5fe3d7f, files search 2e816d0, registry e244756 (local e7a38be); docs(log): 12:29 cycle evidence - dashboard repo sort 7df2b97, WAVE-16 overlap avoided (local f290834); docs(log): WAVE-16 evidence - cellkernel unified bc24c8c, awenet erasure 7fad930, aweos power 84a4d2c, 33id CI 046f731 (local f881148); feat(registry): track push-excluded binary artifacts excluded-with-reason (local 4a49458); feat(dashboard): sortable repository table columns (local d9668e7); docs(log): 12:36 cycle evidence - storage-health UI 4ef558c, shell touch/rm 018fb20, launcher c9d5878, excludedArtifacts 4a49458 (local 98963bd); no new test counts claimed here. Dashboard sortable columns integrated from worktree commit 7df2b97 by cherry-pick (local d9668e7); auditedCommit is parent head, this refresh commit sits on top; scores stay null/not graded.",
+        "evidence refresh 2026-12-17 ~13:44 +04: PR #5 (open, behind) added to evidence beside pinned remote commit e4e7df5; auditedCommit/workBranch re-observed from local clone HEAD d1819ee (unpushed; language filter 5dd6798, tools 325/325 recorded 13:42); ecosystem-registry evidence/notes populated for all four projects; score stays null/Not graded, evidence gates not met"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "published versioned SDK releases",
+        "conformance suite executed in each project CI (workflows permission blocked)",
+        "live account service and a generic holder-consent surface in each producer (4/4 assembly still coordinates invite+bundle+holder enrollments; enrollment is linked-local-only, approved 0)",
+        "scores remain null/not assessed until evidence-based grading"
+      ],
+      "name": "33ID-",
+      "repository": "https://github.com/ARARAT33/33ID-",
+      "role": "Central standards, identity interfaces, project registry and governance",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/dashboard-language-filter-20261217"
+    },
+    {
+      "auditedCommit": "15e571681efd99c293eadf92c6bc3f810c4d20d5",
+      "defaultBranch": "main",
+      "evidence": [
+        "https://github.com/ARARAT33/AWENET/commit/fb3d061623046a8c2cd5ccb5aba6f6e90c3339b3",
+        "https://github.com/ARARAT33/AWENET/pull/165"
+      ],
+      "excludedArtifacts": [
+        {
+          "kind": "binary",
+          "path": "bin/windows-x86_64/awe-node.exe",
+          "reason": "prebuilt Windows awe-node binary in restored tree; text snapshot push route cannot carry binary files",
+          "status": "excluded-from-push"
+        },
+        {
+          "kind": "binary",
+          "path": "icon.ico",
+          "reason": "binary icon in restored tree; text snapshot push route cannot carry binary files",
+          "status": "excluded-from-push"
+        },
+        {
+          "kind": "binary",
+          "path": "icon.png",
+          "reason": "binary icon in restored tree; text snapshot push route cannot carry binary files",
+          "status": "excluded-from-push"
+        }
+      ],
+      "grade": "Not graded",
+      "id": "awenet",
+      "implementedCapabilities": [
+        "peer identity registry persisted to disk with re-verification on load (local 247c6de, live kill/restart smoke)",
+        "gossip sync endpoint POST /api/identity/peers/sync: bounded batch, per-entry re-verification, forged siblings rejected (local 85f8cf0; core peer tests 12/12, live smoke 1/1)",
+        "auto-replication of manifest to placement peers on put (local fd37239)",
+        "gossip ack metrics GET /api/identity/gossip/metrics wired to desktop UI, non-GET honest 405; product_smoke 8/8 proves honest zero baseline, real settled counters after stream-206 relay, and 405 (local 76e26d3, 2026-12-17)",
+        "honest 405 method_not_allowed with allow=<methods> for every method-restricted API route, unknown paths stay 404 (local 43cf79f; unit 2/2, product_smoke 8/8, 2026-12-17)",
+        "honest 405 for parameterized /api/users/<id> (GET) and /api/sites/<domain> (GET, DELETE) routes, exact register/publish POST rules not shadowed (local b3e4f84; unit 3/3, product_smoke relay 1/1, 2026-12-17)",
+        "real HTTP Allow header on 405 responses derived from static route table, absent on 404 (local 618760c; unit 4/4, product_smoke relay 1/1, 2026-12-17)",
+        "honest HEAD (GET status/headers, body stripped) and OPTIONS (204 + real Allow, unknown 404) on API routes (local 97f6d9d; unit 7/7, bin 69/69, product_smoke relay 1/1, 2026-12-17)",
+        "honest OPTIONS/405 for static assets, method-unrestricted read routes and economy-prefix routes; unknown economy paths 404 without Allow (local 82f07f8; unit 9/9, bin 72/72, product_smoke relay 1/1, 2026-12-17)",
+        "honest 405/OPTIONS/HEAD for site-host /site/<id>/ paths on main and site origins, Allow from static table, malformed ids stay 400 without Allow (local c8bde2f; allowed_methods 11/11, product_smoke relay 1/1, three-node 1/1, 2026-12-17)",
+        "bootstrap gates keep honest 405+Allow/404 for wrong methods and unknown gated paths instead of 503 bootstrap_pending; correct methods stay fail-closed 503 (local 55ce950; allowed_methods 12/12, product_smoke follower 1/1, 2026-12-17)",
+        "economy path forms agree across OPTIONS/405/404: non-canonical // and no-leading-slash forms plain 404 without Allow, trailing-slash price GET runs real handler (local 3dd2f34; allowed_methods 13/13, bin 76/76, product_smoke relay 1/1, 2026-12-17)",
+        "exact POST-only /api/users/register sibling no longer claimed by parameterized user-lookup prefix: GET/HEAD honest 405 Allow POST instead of 400 invalid_awe_id (local 74cb446; allowed_methods 14/14, bin 77/77, product_smoke relay 1/1, 2026-12-17)",
+        "economy dispatch claims namespaces on segment boundary only: glued lookalikes (/api/awenetworkXYZ, /api/founderXYZ/tasks, /api/storefrontXYZ/orders, /api/i18nXYZ/messages, /api/verifierXYZ/net) get plain unknown-path 404 without Allow, agreeing with allowed_methods table (local 191d9cc; allowed_methods 15/15, bin 78/78, product_smoke relay 1/1, 2026-12-17)",
+        "announce gates claim segment boundaries: founder window announce matches query-free path incl trailing slash (window/ and window?x=1 now announce immediately), storefront announce only products, products/<id>/update, products/<id>/deactivate (productsXYZ lookalikes excluded), sites domain prefix shared is_site_domain_path (local 90b4e72; allowed_methods 17/17, bin 80/80, product_smoke three-node 1/1, 2026-12-17)",
+        "measured contribution accounting + testnet accrual ledger with honest testnet labels, no spendable balance (local 230275e; contribution_accounting 7/7, awe-node bin 81/81, 2026-12-17)",
+        "site-origin scoped prefix accepts hex id case forms: shared site_scoped_tail claim for origin gate and file mapping, segment boundary only, other sites' ids forbidden in both cases (local 7ddd5e2; site_origin 3/3, full bin 82/82, 2026-12-17)",
+        "one-account aggregation producer + GET /api/account/aggregation with desktop one-account panel (AWENET enrolled, others honestly missing, linked-local-only, approved 0) (local c0f2ee9, 2026-12-17)",
+        "enrollment exchange producer: core invite/bundle/countersign (local 0d5b341; core account tests 6/6, example manifest checker-valid AWENET+AWEOS) exposed as POST /api/account/enrollment/invite|bundle|assemble with desktop panel flow en/hy (local cb75c32; endpoint tests 3/3, account UI tests pass, 2026-12-17)",
+        "measured contribution settlement: verifier-signed testnet receipts, receipt verify/export, enrolled-verifier approval contract + endpoints (local 5bf4594..9d6d34d, 2026-12-17)",
+        "group E2E unified into awe.group.e2e.v1: sender-key group messages, member add/remove with sender-epoch rotation, one-time prekey replenishment endpoint + UI, e2e:false refused 400 (local 66a5125..dc45a1b; core 801+1, node 98, UI 55, three-node smoke PASS, 2026-12-17)",
+        "contribution receipt import UI wired to network-verified import endpoint: export bundle/bare receipt extraction, per-receipt import with honest imported/rejected counts; self-signed local receipt refused 400 not network-verified (local 92b6080; UI 57/57, i18n 8/8, live loopback smoke, testnet only, 2026-12-17)",
+        "evidence refresh 2026-12-17 ~12:08 +04: network topology/limits/policy/peer-identity panels wired to real endpoints (local 977654e..82d6cbe), remote verifier co-signing of settlement receipts (local dc922fd), verifier certificate expiry + founder renewal incl. renewal UI wired to POST /api/founder/verifier/renew (local d1ab562, bba9170), curve25519-dalek 5.1 migration closing RUSTSEC-2026-0620 locally (local ba46088), testnet 0.1.0 release block declared unreleased (local dd6724a); auditedCommit/workBranch re-observed from local HEAD, unpushed, Cargo.lock dirty in working tree at observation",
+        "evidence refresh 2026-12-17 ~12:55 +04: 4 commits since previous audited bba9170 observed via git log - fix(security): cargo-audit lockfile bumps, 9 warnings -> 2 (local 3cceccc); feat(ui): co-signed receipt export/import wired to POST /api/contribution/cosign/import (local 5fe3d7f); fix(security): replace reed-solomon-erasure with in-tree erasure coding, audit 2 warnings -> 0 (local 7fad930); feat(ui): storage health panel wired to GET /api/storage/health (local 4ef558c); no new test counts claimed here.",
+        "evidence refresh 2026-12-17 ~13:44 +04: PR #165 (merged by Ararat 2026-12-16, main fb3d061) added to evidence; auditedCommit/workBranch re-observed from local clone HEAD 15e5716 (unpushed; storefront-network UI, UI 102/102 recorded 13:42); score stays null/Not graded, evidence gates not met"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "local branch stack pushed + PRs reviewed (remote main restored at fb3d061; 3 binary files cannot ride text push)",
+        "countersign path refuses deviceApproval-carrying enrollments (cannot re-verify device-approval records in Rust yet; 33ID checker remains verifier)",
+        "remote-only multi-node recovery proof beyond loopback smoke",
+        "CI verdicts on the local stack after push"
+      ],
+      "name": "AWENET",
+      "repository": "https://github.com/ARARAT33/AWENET",
+      "role": "Decentralized networking and resource-sharing infrastructure",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/transfer-network-delivery-20261217"
+    },
+    {
+      "auditedCommit": "564d27e4838f5080da968aa798c8a6493b98ee3f",
+      "defaultBranch": "master",
+      "evidence": [
+        "https://github.com/ARARAT33/AWEOS/commit/d187caab05a82a977fa99d38111f0358f7b83d30",
+        "https://github.com/ARARAT33/AWEOS/pull/92"
+      ],
+      "grade": "Not graded",
+      "id": "aweos",
+      "implementedCapabilities": [
+        "AWEUI control center/diagnostics consume awe-system-status JSON backend; peer registry count shown only when re-verified, contradictory backend distrusted (local 59971bc; framework 8/8, make test-shell rc=0)",
+        "local Ed25519 device identity + peer registry consuming (ingest/peers) wired into diagnostics and AWENET status",
+        "GNOME session validator fail-closed: Exec/Hidden/NoDisplay/TryExec, WaylandEnable, AccountsService agreement (local 1fb6fed; validator 66/66, presence 49/49, make test-shell rc=0)",
+        "GNOME rootfs builder stages AccountsService record (Session=ubuntu, SystemAccount=false) agreeing with SESSION=, validator-enforced (local 8ed8b5c; safety PASS, make test-shell rc=0)",
+        "GNOME session validator refuses duplicate DESKTOP/DISPLAY_MANAGER/SESSION config keys, even identical ones (local 12c35ed; validator 72/72, make test-shell rc=0)",
+        "GNOME validator requires AccountsService XSession to agree with SESSION= (disagree/duplicate/outside-[User] refused); builder stages XSession=ubuntu (local bc35344; validator 76/76, make test-shell rc=0)",
+        "first-boot read-only session agreement check before GDM: SESSION=/autologin/AccountsService/desktop must agree, fail-closed (local d520f89; fixture 8/8, make test-shell rc=0)",
+        "diagnostics session-agreement check delegating to real awe-firstboot-session, fail-closed FAIL when checker missing, WARN not-available without GNOME session (local 6423339; diagnostics PASS, make test-shell rc=0)",
+        "system-status GNOME session agreement as its own surface delegating to real awe-firstboot-session, fail-closed, NOT-AVAILABLE without GNOME session (local 7f79eb4; system-status PASS, aweui-framework 10/10, make test-shell rc=0)",
+        "awe-firstboot-session installed in base rootfs (0755) and required by rootfs layout validator, fail-closed when missing (local 7677425; validator PASS, session fixture 8/8, make test-shell rc=0)",
+        "GNOME validator requires enabled aweos-firstboot-session.service with exact ExecStart and Before=gdm3.service, fail-closed when dropped/disabled (local 9f4a768; validator 83/83, presence 49/49, make test-shell rc=0)",
+        "GNOME validator requires enabled aweos-firstboot-identity.service and aweos-boot-marker.service with exact ExecStart/ordering, fail-closed (local f98030b; validator 101/101, presence 49/49, make test-shell rc=0)",
+        "GNOME validator section-scopes pre-GDM units: Type=oneshot+RemainAfterExit in [Service], ordering tokens in [Unit], WantedBy=multi-user.target in [Install], fail-closed (local 084a7d6; validator 109/109, presence 49/49, make test-shell rc=0)",
+        "GNOME validator section-scopes gdm3 unit: exactly one ExecStart in [Service] pointing at /usr/sbin/gdm3, stray/duplicate ExecStart in [Unit]/[Install] fail-closed on both enablement symlinks (local d1b2a6f; validator 115/115, presence 49/49, make test-shell rc=0)",
+        "GNOME builder explicitly enables NetworkManager.service (was installed + NETWORK_MANAGER=true but never enabled, relying on presets under policy-rc.d); validator fail-closed on NETWORK_MANAGER=true exactly once, executable /usr/sbin/NetworkManager, wants symlink resolving to NetworkManager.service with exactly one [Service] ExecStart (local 46e1c0a; validator 120/120, presence 49/49, make test-shell rc=0)",
+        "GNOME builder explicitly installs+enables accounts-daemon.service (was transitive/preset/D-Bus-activation only while builder wrote its user record); validator fail-closed on executable /usr/libexec/accounts-daemon, wants symlink, exactly one [Service] ExecStart (local a3642cc; validator 126/126, presence 49/49, make test-shell rc=0)",
+        "awe-settings.sh fail-closed settings/files backend over real config with NOT-CONFIGURED/UNAVAILABLE/CORRUPT states and nulls instead of defaults (local 0461be2; test-awe-settings PASS, make test-shell rc=0, 2026-12-17)",
+        "33ID account-aggregation producer: awe-device-identity account-manifest enrolls the real local device identity under a locally persisted account root (two-sided Ed25519, linked-local-only, AWENET/Cellkernel/33ID- honestly missing, approved 0) (local dea4165; 33ID checker rc=0, test-account-manifest PASS, make test-shell rc=0, 2026-12-17)",
+        "enrollment exchange producer commands: awe-device-identity enrollment-invite (root-signed invite + holder enrollment) and enrollment-bundle (invite verified fail-closed, device key consents) (local 4327311; test-enrollment-exchange PASS, invite+bundle cross-verified by 33ID exchange checker, 2026-12-17)",
+        "settings validated write path awe-settings set + UI --set; file-manager/settings surfaces in AWEUI and AYUI compositor (local 285bc0e..2ee3362, 2026-12-17)",
+        "desktop GUI slices on real backends: panel Start/control-center + real clock, file-manager read-only preview, text editor save, holder-consent approval in account-manifest producer, window drag/resize/focus/minimize/taskbar, pointer events + popup rendering, software cursor, reactive popup/windows + keyboard layout settings via awe-settings (local 892e467..2f65193; framework 63/63, aweui 22/22, make test-shell PASS, 2026-12-17)",
+        "evidence refresh 2026-12-17 ~12:08 +04: hy/en i18n + accessibility prefs + real notifications (local 69a5625), app-store installed-package search/filter (local 086e38a), system monitor on real /proc backend (local 6a38233), org.freedesktop.Notifications D-Bus service on the real notification center (local 04544bd), notification action buttons + toast popup actions/urgency (local c4f9ee8, 8efd59e), dev 0.1.0 release block declared unreleased (local c33d4b7); auditedCommit/workBranch re-observed from local HEAD, unpushed, linux/ boot still blocked on Ararat approval",
+        "evidence refresh 2026-12-17 ~12:55 +04: 4 commits since previous audited 8efd59e observed via git log - feat(gui): toast action buttons on Alt+1-9 keys, Alt+0 hides (local 980f81b); feat(gui): file-manager search over real current-folder listing + CLI --search (local 2e816d0); feat(gui): power surface (log out/restart/shut down) + desktop completeness audit (local 84a4d2c); feat(gui): desktop-entry-correct Start-menu launcher (XDG scan, localized names, Exec field codes, Terminal=true) (local c9d5878); no new test counts claimed here.",
+        "evidence refresh 2026-12-17 ~13:44 +04: PR #92 (open, behind) added to evidence beside pinned remote commit d187caab; auditedCommit/workBranch re-observed from local clone HEAD 564d27e (unpushed; panel indicators, framework 109/109, test-shell rc=0 recorded 13:42; linux/ untouched, no boot claimed); score stays null/Not graded, evidence gates not met"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "AWENET peer handshake/connectivity (NOT-CONNECTED is the honest shipped state)",
+        "holder countersign (assemble) inside AWEOS: use AWENET assemble endpoint or 33ID governance/exchange tool; shell bundle verification cannot check duplicate/unknown JSON keys (checker-side rejection)",
+        "boot/install evidence from CI image + QEMU",
+        "device approval (identity remains local-unapproved)"
+      ],
+      "name": "AWEOS",
+      "repository": "https://github.com/ARARAT33/AWEOS",
+      "role": "Linux-based operating system and user environment (distinct from Cellkernel)",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/panel-indicators-20261217"
+    },
+    {
+      "auditedCommit": "dcbd420cb340d3c516beffc52dd2cb0e3661db2f",
+      "defaultBranch": "main",
+      "evidence": [
+        "https://github.com/ARARAT33/AWE_OS_Cellkernel/commit/af01da6da64ee99fec53494850ac67546f592703",
+        "https://github.com/ARARAT33/AWE_OS_Cellkernel/pull/107"
+      ],
+      "grade": "Not graded",
+      "id": "cellkernel",
+      "implementedCapabilities": [
+        "MSI-X masked-write executor over caller MMIO sink: re-validates entry in table window, mask-first, never unmasks (local a8ef7f8; kernel lib tests 579/579)",
+        "virtio PCI capability plan retaining PCI_CFG window; MSI-X table/PBA MMIO plans; verified-image UEFI transfer-plan validation",
+        "MSI-X entry-programming session binding ownership proof + all-entries proof + CF8 mask clear, exact-once entry accounting (local 6d5c1db; kernel lib tests 601/601, fake sink only)",
+        "MSI-X table read-back verification: default-deny read path, volatile read in proven window, session accounts masked entry only after exact address/data/masked read-back (local 56ae74d; kernel lib tests 603/603, fake backend only)",
+        "MSI-X verified unmask: masked program read back exactly, vector control read back 0 before IDT-bound accounting, re-mask on read-back failure (local 17b4c0d; kernel lib tests 605/605, fake backend only)",
+        "MSI-X PBA read-back: default-deny read-only backend, window re-validation, reserved bits must read 0, session snapshot only after verified enable with same-function sink (local 71d1c7a; kernel lib tests 608/608, fake backend only)",
+        "MSI-X PBA-pending gate before function-mask clear: clear only when pending_count=0, refusal leaves session usable (local 7e50f48; kernel lib tests 609/609, fake backend only)",
+        "MSI-X full clear flow: PBA-pending gate, verified function-mask clear, post-clear PBA snapshot; snapshot failure re-masks and quarantines (local 4585dc3; kernel lib tests 612/612, fake backend only)",
+        "MSI-X PBA-gated verified unmask full flow: pre/post PBA snapshots, own-entry pending gate, re-mask on post-snapshot failure (local 46691e9; kernel lib tests 616/616, fake backend only)",
+        "MSI-X full IDT-bound enable composition: pre-validated masked enable, per-entry PBA full flow, full clear; partial failure keeps function mask set (local e4d3a58; kernel lib tests 620/620, fake backend only)",
+        "MSI-X verified post-unmask re-mask read-back: unverified re-mask escalates to MsixRemaskVerificationFailed and quarantines session (local 55c19df; kernel lib tests 623/623, fake backend only)",
+        "MSI-X unverified function-mask re-mask after post-clear snapshot failure escalates to MsixFunctionMaskRemaskVerificationFailed and quarantines (local fbb7c61; kernel lib tests 624/624, fake backend only)",
+        "MSI-X CF8-bound IDT-bound enable full-flow composition: single sink built from held ownership proof drives masked enable, per-entry PBA unmask and function-mask clear with verified re-mask escalation (local 4982fc3; kernel lib tests 627/627, fake backend only)",
+        "MSI-X CF8-bound PBA-gated and full-flow function-mask clear variants: sink built from held ownership proof, single sink drives clear and verified re-mask (local 016dc5d; kernel lib tests 630/630, fake backend only)",
+        "MSI-X masked-only enable full-flow composition (generic + CF8 variant): pre-validated masked enable, verified masked per-entry programming without IDT proof/unmask, full PBA-gated clear; shared check_full_flow_plan_set helper (local acd08c0; kernel lib tests 635/635, fake backend only)",
+        "kernel shell bounded fail-closed command dispatcher over real process/cell snapshots, no state mutation, not wired to boot (local a4ec56a; shell tests 13/13, fake backend only, 2026-12-17)",
+        "MSI-X mixed masked/IDT-bound enable full-flow composition (generic + CF8): degenerate all-masked/all-IDT target sets rejected pre-enable, per-entry delegation to verified helpers, full PBA-gated clear; enable x disposition matrix complete (local 7ba6f21; kernel lib tests 653/653, fake backend only)",
+        "33ID enrollment producer (host-side): scripts/cellkernel-identity.py init/show/announce/account-manifest/invite/bundle/assemble, real Ed25519 node+account-root keys 0600 fail-closed, cellkernel-node announcement/bundle consent, linked-local-only approved 0 (local 419615d; producer tests 6/6, 33ID peer+aggregation+exchange checkers rc=0, 2026-12-17)",
+        "Ring 3 execution: first CPL3 user cell SYSCALL/SYSRET round-trip, per-process CR3 page tables with public write/exit syscall ABI and isolation fault reap, ELF64 user program loader (hello-elf at CPL3), Spawn syscall + argv with second CPL3 process scheduled interleaved, slot allocator zombie reuse + Wait syscall (local 7028121..e0606e6; kernel 710/710, QEMU boot smoke 5/5, 2026-12-17)",
+        "evidence refresh 2026-12-17 ~12:08 +04: read-only ramfs + SpawnPath/Open/Read/Close (local fd3ad77), writable /tmp overlay + stat/readdir (local 0255856), Seek(18)/Mkdir(19)/Rmdir(20)/Rename(21) syscalls with shell + fs-tool proofs (local 5eaf428..44a0309), per-process capability gating (local 391bf20), /etc/cap-policy manifest with SHA-256 integrity and fail-closed grants (local 2942c25), dev 0.2.1 release block declared unreleased (local c80360c); auditedCommit/workBranch re-observed from local HEAD, unpushed, holder-consent producer still awaits Ararat approval",
+        "evidence refresh 2026-12-17 ~12:55 +04: 4 commits since previous audited 2942c25 observed via git log - feat(cap-policy): per-program capability manifest in ramfs, fail-closed at spawn (local ead23a4); feat(shell): caps command - verified cap-policy grants surface (local cd41e33); merge(cap-policy): unify rename+integrity stack with cap-policy-manifest branch (local bc24c8c); feat(shell): touch/rm commands - file create/remove surface, rmdir cap check (local 018fb20); no new test counts claimed here.",
+        "evidence refresh 2026-12-17 ~13:44 +04: PR #107 (open, behind) added to evidence beside pinned remote commit af01da6; auditedCommit/workBranch re-observed from local clone HEAD dcbd420 (unpushed; echo redirect, kernel 754/754, QEMU smoke 5/5 recorded 13:42); score stays null/Not graded, evidence gates not met"
+      ],
+      "integrationStatus": "documented",
+      "maturityLevel": 1,
+      "missingCapabilities": [
+        "installed+activated root with real volatile MMIO sink and IDT handler before any MSI-X unmask (fake backend only so far)",
+        "production UEFI trust root still empty/fail-closed (boot evidence uses ephemeral test trust root); no production-signed image",
+        "holder-consent producer surface: edit awaits Ararat approval, not assumed; enrollment remains linked-local-only approved 0",
+        "kernel-runtime 33ID identity interface (producer is host-side operator tool only; kernel gains no 33ID runtime dependency)"
+      ],
+      "name": "AWE_OS_Cellkernel",
+      "repository": "https://github.com/ARARAT33/AWE_OS_Cellkernel",
+      "role": "Independent kernel development (distinct from Linux-based AWEOS)",
+      "runtimeDependencies": [],
+      "score": null,
+      "workBranch": "feat/shell-echo-redirect-20261217"
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "scope": "Exclusive autonomous engineering mission: only these four repositories are modified. 33ID is the standards/identity/governance center and is never a runtime dependency of the other projects.",
+  "taskQueue": [
+    "Push four work branches and open PRs with explicit approval per chunk; merge only with explicit approval.",
+    "Cellkernel: kernel-runtime identity surface (host producer exists, local 419615d) and generic holder-consent so 4/4 assembly needs no harness-signed consents; AWENET producer run in the 4/4 flow once its tree is clean.",
+    "AWENET: device-approval record verification in Rust so countersign can accept AWEOS deviceApproval enrollments; live node smoke of enrollment endpoints.",
+    "AWEOS: holder countersign surface or documented handoff to AWENET/33ID assemble; CI make image + make test-qemu boot evidence.",
+    "33ID: cross-project conformance checks executed in each project CI (workflows permission blocked)."
+  ]
+}
